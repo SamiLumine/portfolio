@@ -3,162 +3,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Sami ABDUL-SALAM</title>
+    <title>Sami ABDUL-SALAM · Ingénieur logiciel</title>
+    <meta name="description" content="Portfolio de Sami ABDUL-SALAM, ingénieur logiciel diplômé de l'ISIMA : projets en C++, C, Unity et réalité mixte, IA et simulation.">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Thème et langue appliqués avant le premier rendu (évite tout flash) -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var theme, lang;
+            root.classList.add("js");
+            try { theme = localStorage.getItem("theme"); lang = localStorage.getItem("lang"); } catch (e) {}
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            root.setAttribute("data-theme", theme);
+            if (lang !== "fr" && lang !== "en") {
+                lang = "fr";
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i] || "").slice(0, 2).toLowerCase();
+                    if (code === "fr" || code === "en") { lang = code; break; }
+                }
+            }
+            root.lang = lang;
+            if (lang !== "fr") {
+                root.classList.add("i18n-pending");
+                // Filet de sécurité : ne jamais laisser la page masquée.
+                setTimeout(function () { root.classList.remove("i18n-pending"); }, 1500);
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="style.css">
-    <!-- Lien vers Font Awesome -->
-    <script src="https://kit.fontawesome.com/a2e0c6cdbb.js" crossorigin="anonymous"></script>
+
+    <script src="assets/js/i18n.js" defer></script>
+    <script src="assets/js/projects.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
 </head>
 <body>
+    <!-- Icônes réutilisables -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></g></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </svg>
 
-    <header>
-        <h1>Sami ABDUL-SALAM</h1>
-        <p>Ingénieur diplômé en informatique — spécialisation Génie Logiciel</p>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top" data-i18n-attr="aria-label:a11y.home" aria-label="Sami ABDUL-SALAM, retour en haut de page">Sami ABDUL&#8209;SALAM</a>
+
+            <nav class="main-nav" data-i18n-attr="aria-label:a11y.mainNav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+                    <li><a href="#journey" data-i18n="nav.journey">Parcours</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="prefs" role="group" data-i18n-attr="aria-label:a11y.prefs" aria-label="Préférences d'affichage">
+                <div class="lang-switch" role="group" data-i18n-attr="aria-label:a11y.langGroup" aria-label="Langue du site">
+                    <button type="button" data-lang="fr" lang="fr" aria-pressed="true"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></button>
+                    <button type="button" data-lang="en" lang="en" aria-pressed="false"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" data-i18n-attr="aria-label:a11y.themeToDark" aria-label="Passer au thème sombre">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <section class="about">
-        <div class="about-container">
-            <img src="images/Myself/myself.png" alt="Photo de Sami" class="profile-pic">
-            <div class="about-text">
-                <h2>À propos de moi</h2>
-                <p>
-                    Je suis récemment diplômé de l’ISIMA (Institut Supérieur d’Informatique, de Modélisation et de leurs Applications), école d’ingénieurs en informatique,
-                    où je me suis spécialisé en génie logiciel.  
-                    Passionné par le développement et les nouvelles technologies, j’aime concevoir des solutions dans le domaine de l’informatique,
-                    voir du code prendre vie et constater toute la logique et la puissance qu’il peut renfermer.  
-                    J’accorde une réelle importance à ma croissance personnelle, ce qui inclut aussi bien
-                    le développement de mes compétences techniques que tout ce qui gravite autour du milieu professionnel et humain.
-                </p>
+    <main id="main" tabindex="-1">
+        <!-- Présentation -->
+        <section class="hero container" id="top" aria-labelledby="hero-name">
+            <div class="hero-text">
+                <p class="eyebrow" data-i18n="hero.eyebrow">Ingénieur logiciel junior · Clermont-Ferrand</p>
+                <h1 id="hero-name">Sami <span class="nowrap">ABDUL-SALAM</span></h1>
+                <p class="lead" data-i18n="hero.lead">Diplômé de l'ISIMA en 2025, spécialité génie logiciel et systèmes informatiques.</p>
+                <p class="hero-body" data-i18n="hero.body">Ce qui me plaît dans le développement, c'est de voir du code prendre vie et de découvrir toute la logique qu'il renferme. Je travaille surtout en C++ et en C, et je continue d'apprendre à travers des projets personnels, autant sur le plan technique que sur le plan humain.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#projects">
+                        <span data-i18n="hero.ctaProjects">Voir mes projets</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </a>
+                    <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">Me contacter</a>
+                </div>
+            </div>
+            <figure class="hero-photo">
+                <img src="images/Myself/myself.png" width="789" height="684"
+                     alt="Sami ABDUL-SALAM en toge et toque bleues lors de sa remise de diplôme"
+                     data-i18n-attr="alt:hero.photoAlt">
+            </figure>
 
-                <div class="hobbies">
-                    <h3>Mes centres d’intérêt</h3>
-                    <div class="hobby-slider">
-
-                        <div class="hobby-card">
-                            <img src="icons/dumbbell.svg" alt="Workout" class="hobby-icon">
-                            <h4>Workout & Musculation</h4>
-                            <p>J’aime repousser mes limites, suivre une routine et constater les progrès physiques et mentaux qu’apporte la discipline.</p>
+            <div class="hobbies">
+                <h2 class="hobbies-title" data-i18n="hobbies.title">En dehors du code</h2>
+                <ul class="hobby-list">
+                    <li class="hobby">
+                        <img src="icons/dumbbell.svg" alt="" width="36" height="36">
+                        <div>
+                            <h3 data-i18n="hobbies.sport">Musculation</h3>
+                            <p data-i18n="hobbies.sportText">La discipline d'une routine et les progrès qu'elle apporte, physiques comme mentaux.</p>
                         </div>
-
-                        <div class="hobby-card">
-                            <img src="icons/db.png" alt="Manga & Animé" class="hobby-icon">
-                            <h4>Manga & Animé</h4>
-                            <p>Univers variés, personnages marquants et émotions fortes, une vraie source d’inspiration et d’imaginaire.</p>
+                    </li>
+                    <li class="hobby">
+                        <img src="icons/db.png" alt="" width="36" height="36">
+                        <div>
+                            <h3 data-i18n="hobbies.manga">Manga et animé</h3>
+                            <p data-i18n="hobbies.mangaText">Des univers variés et des personnages marquants, une vraie source d'inspiration.</p>
                         </div>
-
-                        <div class="hobby-card">
-                            <img src="icons/controller.svg" alt="Jeux vidéo" class="hobby-icon">
-                            <h4>Jeux vidéo</h4>
-                            <p>Un moyen d’exploration, de réflexion et de détente. J’aime comprendre les mécaniques et l’univers derrière chaque jeu, ainsi que l’esprit d’équipe et la compétition qu’ils peuvent offrir.</p>
+                    </li>
+                    <li class="hobby">
+                        <img src="icons/controller.svg" alt="" width="36" height="36">
+                        <div>
+                            <h3 data-i18n="hobbies.games">Jeux vidéo</h3>
+                            <p data-i18n="hobbies.gamesText">Comprendre les mécaniques d'un jeu, et l'esprit d'équipe qu'il fait naître.</p>
                         </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
+        <!-- Projets (générés depuis assets/js/projects.js) -->
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker" data-i18n="projects.kicker">Sélection</p>
+                    <h2 id="projects-title" data-i18n="projects.title">Projets</h2>
+                    <p class="section-intro" data-i18n="projects.intro">Des projets menés à l'ISIMA, en stage ou en autodidacte. Le code est sur GitHub ; les rapports détaillent la démarche.</p>
+                </header>
+                <div id="featured-projects" class="featured-list"></div>
+                <ul id="project-grid" class="project-grid" role="list"></ul>
+                <noscript>
+                    <p class="noscript">Activez JavaScript pour afficher les projets, ou retrouvez-les sur <a href="https://github.com/SamiLumine">github.com/SamiLumine</a>.</p>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- Parcours -->
+        <section class="section section-alt" id="journey" aria-labelledby="journey-title">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="kicker" data-i18n="journey.kicker">Parcours</p>
+                    <h2 id="journey-title" data-i18n="journey.title">Expériences et formation</h2>
+                </header>
+
+                <div class="journey-grid">
+                    <div class="reveal">
+                        <h3 class="col-title" data-i18n="journey.experience">Expérience</h3>
+                        <ol class="timeline">
+                            <li>
+                                <p class="tl-date" data-i18n="journey.uit.date">Avr. – sept. 2025</p>
+                                <h4 class="tl-role" data-i18n="journey.uit.role">Stagiaire ingénieur R&amp;D · Simulation et réalité mixte</h4>
+                                <p class="tl-org" data-i18n="journey.uit.org">UiT The Arctic University of Norway</p>
+                                <p class="tl-text" data-i18n="journey.uit.text">Application de réalité mixte pour Meta Quest 3, développée avec Unity et OpenXR (C#) : détection de l'environnement physique, localisation spatiale et navigation par pathfinding, avec des éléments virtuels superposés au réel grâce à AR Foundation.</p>
+                            </li>
+                            <li>
+                                <p class="tl-date" data-i18n="journey.ts3d.date">Mars – juil. 2024</p>
+                                <h4 class="tl-role" data-i18n="journey.ts3d.role">Stagiaire développeur C++ et assurance qualité</h4>
+                                <p class="tl-org" data-i18n="journey.ts3d.org">Tech Soft 3D</p>
+                                <p class="tl-text" data-i18n="journey.ts3d.text">Écriture de suites de tests unitaires en C++ pour des logiciels complexes, et adaptation des pipelines Jenkins (CI/CD) pour séparer l'exécution des tests et repérer plus vite les erreurs. Travail en Scrum, avec Jira et Git (Bitbucket).</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="reveal">
+                        <h3 class="col-title" data-i18n="journey.education">Formation</h3>
+                        <ol class="timeline">
+                            <li>
+                                <p class="tl-date" data-i18n="journey.isima.date">2025</p>
+                                <h4 class="tl-role" data-i18n="journey.isima.role">Diplôme d'ingénieur en informatique (Bac +5)</h4>
+                                <p class="tl-org" data-i18n="journey.isima.org">ISIMA · Clermont Auvergne INP</p>
+                                <p class="tl-text" data-i18n="journey.isima.text">Spécialité génie logiciel et systèmes informatiques.</p>
+                            </li>
+                            <li>
+                                <p class="tl-date" data-i18n="journey.bac.date">2020</p>
+                                <h4 class="tl-role" data-i18n="journey.bac.role">Baccalauréat scientifique, mention Bien</h4>
+                                <p class="tl-org" data-i18n="journey.bac.org">Lycée Émile Duclaux</p>
+                            </li>
+                        </ol>
+
+                        <h3 class="col-title" data-i18n="journey.skills">Compétences</h3>
+                        <dl class="facts">
+                            <div><dt data-i18n="journey.skills.main">Langages principaux</dt><dd>C++ · C</dd></div>
+                            <div><dt data-i18n="journey.skills.used">Utilisés aussi</dt><dd>Python · Java · C#</dd></div>
+                            <div><dt data-i18n="journey.skills.basics">Notions</dt><dd>SQL</dd></div>
+                            <div><dt data-i18n="journey.skills.tools">Outils et méthodes</dt><dd data-i18n="journey.skills.toolsList">Unity (VR/MR/AR) · Qt Widgets (autodidacte) · Git · Jira · Scrum et Kanban · LaTeX et Typst</dd></div>
+                            <div><dt data-i18n="journey.languages">Langues</dt><dd data-i18n="journey.languagesList">Français, langue maternelle · Anglais, niveau opérationnel (TOEIC 815/990) · Espagnol, débutant</dd></div>
+                        </dl>
                     </div>
                 </div>
-
             </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-inner reveal">
+                <p class="kicker" data-i18n="contact.kicker">Contact</p>
+                <h2 id="contact-title" data-i18n="contact.title">Discutons-en</h2>
+                <p class="section-intro" data-i18n="contact.text">Une question sur un projet, une opportunité ou simplement envie d'échanger ? Écrivez-moi, je réponds volontiers.</p>
+                <ul class="contact-links" role="list">
+                    <li>
+                        <a class="contact-link" href="mailto:samiabdulsalam17@gmail.com">
+                            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                            <span><span class="contact-label" data-i18n="contact.email">E-mail</span> samiabdulsalam17@gmail.com</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contact-link" href="https://linkedin.com/in/sami-abdul-salam-b9332b298" target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                            <span>LinkedIn <span class="sr-only" data-i18n="a11y.newTab">(s'ouvre dans un nouvel onglet)</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="contact-link" href="https://github.com/SamiLumine" target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                            <span>GitHub <span class="sr-only" data-i18n="a11y.newTab">(s'ouvre dans un nouvel onglet)</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2025</span> Sami ABDUL-SALAM</p>
+            <p data-i18n="footer.made">Conçu en HTML, CSS et JavaScript, avec l’aide de l’IA.</p>
         </div>
-    </section>
-
-    <section class="projects">
-        <h2>Projets académiques</h2>
-        <div class="project-slider">
-            <!-- Learning Qt -->
-            <div class="project-card">
-                <h3>Learning Qt</h3>
-                <p>Projets personnels réalisés en apprenant Qt from scratch, en suivant des cours sur <a href="https://academy.qt.io" target="_blank">academy.qt.io</a>. On commence par Qt Widgets, puis on passera à Qt Quick et QML.</p>
-                <div class="project-links">
-                    <a href="https://github.com/SamiLumine/qt-projects" target="_blank"><img src="icons/github-mark.svg" alt="GitHub"></a>
-                </div>
-                <div class="project-media">
-                    <img src="images/stopwatch.png" alt="Learning Qt" class="project-cover">
-                </div>
-            </div>
-
-            <!-- Emergency Evacuation -->
-            <div class="project-card">
-                <h3>Emergency Evacuation (VR)</h3>
-                <p>Stage à l’UiT (Norvège) réalisé avec Unity pour un casque VR Meta Quest 3. Le projet exploite les technologies de réalité mixte pour simuler une évacuation, permettant aux utilisateurs de trouver l'issus de secours la plus proche du bâtiment de l'université.</p>
-                <div class="project-links">
-                    <a href="reports/sami-emergency.pdf" target="_blank"><img src="icons/pdf.png" alt="Rapport PDF"></a>
-                    <a href="reports/remi-emergency.pdf" target="_blank"><img src="icons/pdf.png" alt="Rapport PDF"></a>
-                    <a href="https://github.com/SamiLumine/Emergency-Evacuation" target="_blank"><img src="icons/github-mark.svg" alt="GitHub"></a>
-                </div>
-                <div class="project-media">
-                    <video controls class="project-video">
-                        <source src="videos/emergency.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-
-            <!-- OpenFoodFacts / Nutri-Score -->
-            <div class="project-card">
-                <h3>Recherche produit OpenFoodFacts et calcul Nutri-Score</h3>
-                <p>Application Spring Boot interrogeant OpenFoodFacts pour calculer le Nutri-Score d’un produit à partir de son code-barres.</p>
-                <div class="project-links">
-                    <a href="https://github.com/SamiLumine/Projet-OpenFoodFacts" target="_blank"><img src="icons/github-mark.svg" alt="GitHub"></a>
-                </div>
-                <div class="project-media">
-                    <img src="images/projet-java.png" alt="OpenFoodFacts & Nutri-Score" class="project-cover">
-                </div>
-            </div>
-
-            <!-- IA Rocket League -->
-            <div class="project-card">
-                <h3>IA jouant à Rocket League</h3>
-                <p>Projet visant à entraîner une IA capable de jouer à Rocket League à l’aide de techniques d’apprentissage par renforcement.</p>
-                <div class="project-links">
-                    <a href="reports/RLBOT_Project.pdf" target="_blank"><img src="icons/pdf.png" alt="Rapport PDF"></a>
-                    <a href="https://github.com/xerneas02/RlGym" target="_blank"><img src="icons/github-mark.svg" alt="GitHub"></a>
-                </div>
-                <div class="project-media">
-                    <img src="images/RLBot/tensorboard.png" alt="IA Rocket League" class="project-cover rlbot-cover">
-                    <video controls class="project-video">
-                        <source src="images/RLBot/bot touch the ball.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-
-            <!-- Murder - Simulation Multi Agents -->
-            <div class="project-card">
-                <h3>Murder – Simulation Multi-Agents</h3>
-                <p>Logiciel simulant le jeu Murder, avec des agents aux rôles et comportements distincts.</p>
-                <div class="project-links">
-                    <a href="reports/Rapport_Amogus.pdf" target="_blank"><img src="icons/pdf.png" alt="Rapport PDF"></a>
-                    <a href="https://github.com/Silver-Ink/Murder_SMA_Raylib/" target="_blank"><img src="icons/github-mark.svg" alt="GitHub"></a>
-                </div>
-                <div class="project-media">
-                    <img src="images/Amogus/BIGamogus_blank.png" alt="Murder" class="project-cover rlbot-cover">
-                    <img src="images/Amogus/image2.png" alt="Murder" class="project-cover rlbot-cover">
-                </div>
-            </div>
-
-            <!-- Jeu d’arcade SDL2 -->
-            <div class="project-card">
-                <h3>Jeu d’arcade SDL2</h3>
-                <p>Projet de première année à l’ISIMA, étant un jeu codé en langage C utilisant SDL2, où l’on collecte des pièces et explore différents niveaux.</p>
-                <div class="project-links">
-                    <a href="https://github.com/Le-Riz/ProjetZZ1" target="_blank"><img src="icons/github-mark.svg" alt="GitHub"></a>
-                </div>
-                <div class="project-media">
-                    <video controls class="project-video">
-                        <source src="videos/arcade1.mp4" type="video/mp4">
-                    </video>
-                    <video controls class="project-video">
-                        <source src="videos/arcade2.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <h3>Contact</h3>
-        <div class="contact-links">
-            <a href="mailto:sami.abdul-salam@etu.uca.fr"><i class="fas fa-envelope"></i> sami.abdul-salam@etu.uca.fr</a>
-            <a href="https://linkedin.com/in/sami-abdul-salam-b9332b298" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="https://github.com/SamiLumine" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        </div>
-        <p>2025 - Sami ABDUL-SALAM</p>
     </footer>
 </body>
 </html>
