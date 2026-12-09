@@ -16,6 +16,40 @@
  */
 window.PROJECTS = [
   {
+    id: "last-night",
+    year: 2026,
+    featured: true,
+    context: {
+      fr: "Projet personnel · game design et développement",
+      en: "Personal project · game design and development"
+    },
+    title: { fr: "Last Night, un jeu jouable dans le navigateur", en: "Last Night, a game you can play in your browser" },
+    description: {
+      fr: "Un survivors-like en 2D : la nuit tombe sur un cimetière et ne finit jamais. Quatre héros, vingt sorts qui se combinent, des vagues de monstres sans fin et un boss toutes les cinq minutes. Je l'ai écrit en C++17 avec raylib, en binôme avec Claude Code : je décidais du jeu et testais chaque étape, l'IA proposait, écrivait et mesurait. 61 étapes, chacune sur sa propre branche, et un équilibrage vérifié par un simulateur qui joue des milliers de parties. Le jeu est compilé en WebAssembly : vous pouvez y jouer ici même.",
+      en: "A 2D survivors-like: night falls on a cemetery and never ends. Four heroes, twenty spells that combine, endless waves of monsters and a boss every five minutes. I wrote it in C++17 with raylib, together with Claude Code: I decided what the game should be and played every step, the AI proposed, wrote and measured. 61 steps, each on its own branch, with balance checked by a simulator that plays thousands of runs. The game is compiled to WebAssembly, so you can play it right here."
+    },
+    tech: ["C++17", "raylib", "CMake", "WebAssembly", "Claude Code"],
+    github: "https://github.com/SamiLumine/project-raylib",
+    links: [{ href: "jouer/", label: { fr: "Jouer dans le navigateur", en: "Play in the browser" } }],
+    media: [
+      {
+        type: "image",
+        src: "images/LastNight/fight.png",
+        alt: { fr: "Un magicien et ses trois premiers sorts face aux chauves-souris de la nuit", en: "A wizard and his first three spells face the bats of the night" }
+      },
+      {
+        type: "image",
+        src: "images/LastNight/heroes.png",
+        alt: { fr: "Écran de choix parmi les quatre héros", en: "Choosing one of the four heroes" }
+      },
+      {
+        type: "image",
+        src: "images/LastNight/title.png",
+        alt: { fr: "Écran titre de Last Night", en: "Last Night title screen" }
+      }
+    ]
+  },
+  {
     id: "emergency",
     year: 2025,
     featured: true,

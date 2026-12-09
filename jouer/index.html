@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="play">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jouer à Last Night · Sami ABDUL-SALAM</title>
+    <meta name="description" content="Last Night, un survivors-like en 2D écrit en C++ avec raylib, jouable directement dans le navigateur.">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Same theme and language bootstrap as index.html (site preferences only, the game itself stores nothing) -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var theme, lang;
+            root.classList.add("js");
+            try { theme = localStorage.getItem("theme"); lang = localStorage.getItem("lang"); } catch (e) {}
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            root.setAttribute("data-theme", theme);
+            if (lang !== "fr" && lang !== "en") {
+                lang = "fr";
+                var prefs = navigator.languages || [navigator.language || ""];
+                for (var i = 0; i < prefs.length; i++) {
+                    var code = String(prefs[i] || "").slice(0, 2).toLowerCase();
+                    if (code === "fr" || code === "en") { lang = code; break; }
+                }
+            }
+            root.lang = lang;
+            if (lang !== "fr") {
+                root.classList.add("i18n-pending");
+                setTimeout(function () { root.classList.remove("i18n-pending"); }, 1500);
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../style.css">
+
+    <script src="../assets/js/i18n.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
+    <script src="play.js" defer></script>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="../index.html">Sami ABDUL&#8209;SALAM</a>
+
+            <nav class="main-nav" data-i18n-attr="aria-label:a11y.mainNav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="../index.html#projects" data-i18n="nav.projects">Projets</a></li>
+                    <li><a href="../index.html#journey" data-i18n="nav.journey">Parcours</a></li>
+                    <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="prefs" role="group" data-i18n-attr="aria-label:a11y.prefs" aria-label="Préférences d'affichage">
+                <div class="lang-switch" role="group" data-i18n-attr="aria-label:a11y.langGroup" aria-label="Langue du site">
+                    <button type="button" data-lang="fr" lang="fr" aria-pressed="true"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></button>
+                    <button type="button" data-lang="en" lang="en" aria-pressed="false"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" data-i18n-attr="aria-label:a11y.themeToDark" aria-label="Passer au thème sombre">
+                    <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                    <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <section class="play-intro container" aria-labelledby="play-title">
+            <a class="play-back" href="../index.html#project-last-night">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                <span data-i18n="play.back">Retour aux projets</span>
+            </a>
+            <p class="kicker" data-i18n="play.kicker">Projet phare · Jouable ici</p>
+            <h1 id="play-title" class="play-title">Last Night</h1>
+            <p class="lead" data-i18n="play.lead">La nuit tombe sur un cimetière, et elle ne finit jamais. Combien de temps tiendrez-vous ?</p>
+            <p class="play-body" data-i18n="play.body">Votre héros attaque tout seul : vous vous déplacez, sautez, esquivez, choisissez vos améliorations et lancez vos sorts. Le jeu tourne ici tel quel, compilé du C++ vers WebAssembly.</p>
+        </section>
+
+        <section class="play-stage" data-i18n-attr="aria-label:play.stage" aria-label="Zone de jeu Last Night">
+            <div class="container">
+                <div class="game-frame" id="game-frame">
+                    <canvas id="canvas" class="game-canvas" tabindex="0" hidden role="application"
+                            data-i18n-attr="aria-label:play.canvas" aria-label="Last Night, cliquez ici puis jouez au clavier"
+                            oncontextmenu="event.preventDefault()"></canvas>
+
+                    <div class="game-overlay" id="game-overlay">
+                        <img class="game-poster" src="../images/LastNight/title.png" alt="Écran titre de Last Night : un château sous une lune rouge" data-i18n-attr="alt:play.posterAlt">
+                        <div class="game-overlay-inner">
+                            <button type="button" class="btn btn-primary btn-play" id="game-start">
+                                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+                                <span data-i18n="play.start">Lancer le jeu</span>
+                            </button>
+                            <p class="game-note" id="game-status" role="status" aria-live="polite" data-i18n="play.size">Environ 6 Mo à télécharger</p>
+                            <div class="game-progress" id="game-progress" hidden><span id="game-progress-bar"></span></div>
+                            <button type="button" class="btn btn-ghost btn-on-dark" id="game-restart" hidden data-i18n="play.restart">Relancer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-bar">
+                    <p class="game-touch" id="game-touch" hidden data-i18n="play.touch">Last Night se joue au clavier : ouvrez cette page sur un ordinateur pour en profiter.</p>
+                    <button type="button" class="btn btn-ghost btn-on-dark" id="game-fullscreen" disabled>
+                        <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+                        <span data-i18n="play.fullscreen">Plein écran</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section play-info container" aria-labelledby="controls-title">
+            <div class="play-grid">
+                <div>
+                    <h2 id="controls-title" class="play-h2" data-i18n="play.controls">Les contrôles</h2>
+                    <table class="controls">
+                        <caption class="sr-only" data-i18n="play.controlsCaption">Touches du jeu selon la disposition du clavier</caption>
+                        <thead>
+                            <tr><th scope="col" data-i18n="play.action">Action</th><th scope="col">AZERTY</th><th scope="col">QWERTY</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row" data-i18n="play.menus">Naviguer dans les menus</th><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd data-i18n="play.keyEnter">Entrée</kbd></td><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd data-i18n="play.keyEnter">Entrée</kbd></td></tr>
+                            <tr><th scope="row" data-i18n="play.move">Se déplacer, sauter</th><td><kbd>←</kbd> <kbd>→</kbd> <kbd data-i18n="play.keySpace">Espace</kbd></td><td><kbd>←</kbd> <kbd>→</kbd> <kbd data-i18n="play.keySpace">Espace</kbd></td></tr>
+                            <tr><th scope="row" data-i18n="play.sprint">Sprinter</th><td><kbd data-i18n="play.keyShift">Maj gauche</kbd></td><td><kbd data-i18n="play.keyShift">Maj gauche</kbd></td></tr>
+                            <tr><th scope="row" data-i18n="play.spells">Sorts</th><td><kbd>A</kbd> <kbd>Z</kbd> <kbd>E</kbd></td><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd></td></tr>
+                            <tr><th scope="row" data-i18n="play.upgrade">Choisir une amélioration</th><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td></tr>
+                            <tr><th scope="row" data-i18n="play.menu">Stats, pause, son</th><td><kbd>Tab</kbd> <kbd>Échap</kbd> <kbd>M</kbd></td><td><kbd>Tab</kbd> <kbd>Esc</kbd> <kbd>;</kbd></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="play-tip" data-i18n="play.tip">L'attaque de base est automatique. En plein écran, maintenez Échap pour en sortir (sur Firefox et Safari, un appui suffit). Maj+Tab fait sortir le clavier du jeu.</p>
+                    <p class="play-tip" data-i18n="play.noSave">Le jeu n'enregistre rien : ni records ni succès, chaque visite repart de zéro.</p>
+                </div>
+                <div>
+                    <h2 class="play-h2" data-i18n="play.aboutTitle">Comment je l'ai fait</h2>
+                    <p class="play-body" data-i18n="play.about">Environ 5 800 lignes de C++17, avec raylib pour seule dépendance. Je l'ai construit en binôme avec Claude Code, l'assistant de programmation d'Anthropic : je décidais du jeu et testais chaque étape, l'IA proposait, écrivait et mesurait. 61 étapes, chacune sur sa branche et sa pull request, et un équilibrage validé par un simulateur qui joue des milliers de parties.</p>
+                    <ul class="tags" role="list">
+                        <li class="tag">C++17</li><li class="tag">raylib</li><li class="tag">CMake</li><li class="tag">WebAssembly</li><li class="tag">Claude Code</li>
+                    </ul>
+                    <p class="project-links">
+                        <a class="plink plink-primary" href="https://github.com/SamiLumine/project-raylib" target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                            <span data-i18n="play.code">Voir le code sur GitHub</span>
+                            <span class="sr-only" data-i18n="a11y.newTab">(s'ouvre dans un nouvel onglet)</span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year">2026</span> Sami ABDUL-SALAM</p>
+            <p data-i18n="footer.made">Conçu en HTML, CSS et JavaScript, avec l’aide de l’IA.</p>
+        </div>
+    </footer>
+</body>
+</html>

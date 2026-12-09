@@ -182,7 +182,8 @@
 
     var links = el("div", "project-links");
     if (project.github) {
-      links.appendChild(externalLink(project.github, "plink plink-primary", "github", function () { return t("projects.code"); }));
+      var hasPage = (project.links || []).some(function (l) { return l && l.href && !/^[a-z]+:/i.test(l.href); });
+      links.appendChild(externalLink(project.github, hasPage ? "plink" : "plink plink-primary", "github", function () { return t("projects.code"); }));
     }
     (project.reports || []).forEach(function (r) {
       if (!r || !r.href) return;
@@ -192,6 +193,16 @@
     });
     (project.links || []).forEach(function (l) {
       if (!l || !l.href) return;
+      if (!/^[a-z]+:/i.test(l.href)) { // a page of this site: same tab, first and primary action
+        var a = el("a", "plink plink-primary");
+        a.href = l.href;
+        a.appendChild(icon("arrow"));
+        var span = el("span");
+        a.appendChild(span);
+        localize(function () { span.textContent = pick(l.label); });
+        links.insertBefore(a, links.firstChild);
+        return;
+      }
       links.appendChild(externalLink(l.href, "plink", "link", function () { return pick(l.label) || l.href; }));
     });
     if (links.childNodes.length) body.appendChild(links);
@@ -229,9 +240,10 @@
 
   function applyLanguage() {
     root.lang = lang;
-    document.title = t("meta.title");
+    var page = root.getAttribute("data-page") || "meta"; // "play" on jouer/: its own title and description
+    document.title = t(page + ".title");
     var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", t("meta.description"));
+    if (metaDesc) metaDesc.setAttribute("content", t(page + ".description"));
 
     document.querySelectorAll("[data-i18n]").forEach(function (node) {
       node.textContent = t(node.getAttribute("data-i18n"));
