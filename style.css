@@ -835,7 +835,7 @@ main:focus { outline: none; }
     height: 100%;
     object-fit: cover;
     image-rendering: pixelated;
-    filter: brightness(.45);
+    filter: brightness(.6);
 }
 .game-overlay-inner {
     position: relative;
